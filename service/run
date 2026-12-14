@@ -1,5 +1,31 @@
 #!/bin/sh
+
+
+term() {
+    log "Terminate service with PID $pid"
+    kill $pid
+    exit 0
+}
+
+
+# Forward signals to the child process
+trap 'kill -TERM $PID' TERM INT
+
 SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
 
+
 exec 2>&1
-python $(realpath $SCRIPT_DIR/../dbus-warp-charger.py)
+python $(realpath $SCRIPT_DIR/../dbus-warp-charger.py) &
+
+# Capture the PID of the child process
+PID=$!
+
+# Wait for the child process to exit
+wait $PID
+
+# Capture the exit status
+EXIT_STATUS=$?
+
+# Exit with the same status
+exit $EXIT_STATUS
+
