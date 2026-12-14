@@ -1,0 +1,8 @@
+dbus-warp-charger
+=================
+Changed: Session and charging time calculation from Warp charger values
+Changed: getConfigValue supports parameter retrieval by serial and model of wallbox and default entry.
+Added: configurable Wallbox modes for Automatic and Schedule Mode. Default PV and ECO+PV.
+Added: battery_soc management. Sets the minimu SoC of battery above x percent over active limit. So the Warp Charger leaves some capacity for other loads to handled by battery @BitSeb
+Added: Warp4 EV support (Display of car name, SoC, actual range, etc. by @BitSeb
+Added: Initial Warp Charger support by @tinkerforge

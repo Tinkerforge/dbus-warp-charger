@@ -8,8 +8,9 @@ is using the Victron evcharger model (com.victronenergy.evcharger) and is basica
 Therefore switching between 1-phase and 3-phase charging is not supported, since it is not supported by Victrons wallbox.
 
 It is possible to see the current charging status (not connected, connected, rfid missing, charging etc.) and you can control the maximum charging current (Settings->Max charging current).
-As charge mode you can select between manual and automatic (scheduled is not implemented right now). Manual mode is basically the normal charging mode where you can control the charging current and start/stop the charging process.
+As charge mode you can select between manual, automatic (PV) or scheduled (Eco + PV). Manual mode is basically the normal charging mode where you can control the charging current and start/stop the charging process.
 In automatic mode pv excess mode is selected. So this option is only available if pv excess mode is available at the WARP charger. If the wallbox is a WARP Charger Pro wallbox also the energy measurements are shown.
+In schedule mode the Eco and PV mode is selected where you can additional define when the EV should be charged etc. Starting with WARP4 Charger you will also see the SoC, name of the car, range etc. under Settings -> Devices.
 
 .. BEGIN WARP REPOSITORIES (managed block, generated from esp32-firmware/repo_overview.rst - do not edit by hand, run update_repo_overview.py instead)
 
